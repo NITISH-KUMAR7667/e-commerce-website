@@ -1,0 +1,87 @@
+import React from 'react';
+import CountUp from 'react-countup';
+import { Link } from 'react-router-dom'; // Ensure Link is imported
+
+const subTitle = "Why Choose Us";
+const title = "Become a Merchant";
+const desc = "Take courses on any device with our app & learn all about business. Just download, install & start learning.";
+const btnText = "Apply Now";
+
+const countList = [
+  {
+    iconName: 'icofont-users-alt-4',
+    count: 12600,
+    text: 'Merchants Enrolled',
+  },
+  {
+    iconName: 'icofont-graduate-alt',
+    count: 30,
+    text: 'Certified Courses',
+  },
+  {
+    iconName: 'icofont-notification',
+    count: 100,
+    text: 'Rewards and Gift Cards',
+  },
+];
+
+const AboutUs = () => {
+  return (
+    <div className="instructor-section style-2 padding-tb section-bg-ash">
+      <div className="container">
+        <div className="section-wrapper">
+          <div className="row g-4 justify-content-center align-items-center row-cols-1 row-cols-md-2 row-cols-xl-3">
+            
+            {/* Count List Section */}
+            <div className="col">
+              <div className="row">
+                {countList.map((val, i) => (
+                  <div key={i} className="col-md-4">
+                    <div className="count-box">
+                      <div className="count-inner">
+                        <div className="count-icon">
+                          <i className={val.iconName}></i>
+                        </div>
+                        <div className="count-content">
+                          <h2>
+                            <span className="count">
+                              <CountUp end={val.count} />
+                            </span>
+                            <span>+</span>
+                          </h2>
+                          <p>{val.text}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Text Content Section */}
+            <div className="col">
+              <div className="instructor-content">
+                <span className="subtitle">{subTitle}</span>
+                <h2 className="title">{title}</h2>
+                <p>{desc}</p>
+                <Link to="/sign-up" className="lab-btn">
+                  {btnText}
+                </Link>
+              </div>
+            </div>
+
+            {/* Image Section */}
+            <div className="col">
+              <div className="instructor-thumb">
+                <img src="/src/assets/images/instructor/01.png" alt=" " />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AboutUs;
